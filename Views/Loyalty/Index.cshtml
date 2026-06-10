@@ -1,0 +1,228 @@
+@model VINTA_VIP_Module.ViewModels.LoyaltyViewModel
+
+@{
+    ViewData["Title"] = "Loyalty Settings";
+    var pointsConversion = ViewBag.PointsConversion as VINTA_VIP_Module.Models.LoyaltySetting;
+    var tiers = ViewBag.Tiers as IEnumerable<VINTA_VIP_Module.Models.TierConfig>;
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h1 class="font-heading">Loyalty Settings</h1>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#customerPointsModal" onclick="loadCustomerPoints()">
+            <i class="bi bi-people me-1"></i>View Customer Points
+        </button>
+    </div>
+
+    <!-- Points Conversion Section -->
+    <div class="glass-card p-4 mb-4">
+        <h5 class="font-heading mb-3">Points Conversion</h5>
+        <form asp-action="UpdatePointsConversion" method="post">
+            @Html.AntiForgeryToken()
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Amount" class="form-label">Amount (PHP)</label>
+                    <input asp-for="Amount" class="form-control" type="number" step="0.01" value="@(pointsConversion?.Amount ?? 1.00m)" />
+                    <span asp-validation-for="Amount" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EquivalentPoints" class="form-label">Equivalent Points</label>
+                    <input asp-for="EquivalentPoints" class="form-control" type="number" value="@(pointsConversion?.EquivalentPoints ?? 1)" />
+                    <span asp-validation-for="EquivalentPoints" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-1"></i>Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tier Configuration Table -->
+    <div class="glass-card p-4 mb-4">
+        <h5 class="font-heading mb-3">Tier Configuration</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Tier</th>
+                        <th>Credit Limit</th>
+                        <th>Discount %</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (tiers != null)
+                    {
+                        @foreach (var tier in tiers)
+                        {
+                            <tr>
+                                <td>@tier.TierName</td>
+                                <td>@tier.CreditLimit.ToString("N2")</td>
+                                <td>@tier.DiscountPercentage.ToString("N2")%</td>
+                                <td class="text-end">
+                                    <button type="button" class="btn btn-outline-primary btn-sm"
+                                            data-bs-toggle="modal" data-bs-target="#editTierModal"
+                                            onclick="openEditTierModal(@tier.Id, '@tier.TierName', @tier.CreditLimit, @tier.DiscountPercentage)">
+                                        <i class="bi bi-pencil me-1"></i>Edit
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">No tiers configured.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Tier Modal -->
+<div class="modal fade" id="editTierModal" tabindex="-1" aria-labelledby="editTierModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title font-heading" id="editTierModalLabel">Edit Tier</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="editTierForm" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="editTierId" name="TierId" />
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="editTierName" class="form-label">Tier</label>
+                        <input type="text" class="form-control" id="editTierName" name="TierName" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label for="editCreditLimit" class="form-label">Credit Limit</label>
+                        <input type="number" class="form-control" id="editCreditLimit" name="CreditLimit" step="0.01" min="0" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="editDiscountPercentage" class="form-label">Discount Percentage</label>
+                        <input type="number" class="form-control" id="editDiscountPercentage" name="DiscountPercentage" step="0.01" min="0" max="100" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Customer Points Modal -->
+<div class="modal fade" id="customerPointsModal" tabindex="-1" aria-labelledby="customerPointsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title font-heading" id="customerPointsModalLabel">Customer Points</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" id="customerPointsTable">
+                        <thead>
+                            <tr>
+                                <th>Customer Number</th>
+                                <th>Customer Name</th>
+                                <th>Membership Tier</th>
+                                <th>Available Points</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded via AJAX -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function openEditTierModal(id, name, creditLimit, discountPercentage) {
+            document.getElementById('editTierId').value = id;
+            document.getElementById('editTierName').value = name;
+            document.getElementById('editCreditLimit').value = creditLimit;
+            document.getElementById('editDiscountPercentage').value = discountPercentage;
+        }
+
+        document.getElementById('editTierForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var formData = new FormData(e.target);
+
+            fetch('@Url.Action("UpdateTier", "Loyalty")', {
+                method: 'POST',
+                body: formData
+            })
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(function (data) {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert(data.message || 'Failed to update tier.');
+                }
+            })
+            .catch(function (error) {
+                alert('Error: ' + error.message);
+            });
+        });
+
+        function loadCustomerPoints() {
+            var tbody = document.querySelector('#customerPointsTable tbody');
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center py-3"><div class="spinner-border spinner-border-sm" role="status"></div> Loading...</td></tr>';
+
+            fetch('@Url.Action("GetCustomerPoints", "Loyalty")')
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(function (data) {
+                    if (!data || data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-3 text-muted">No customer points found.</td></tr>';
+                        return;
+                    }
+
+                    var html = '';
+                    data.forEach(function (customer) {
+                        var statusBadge = customer.status === 'Active'
+                            ? '<span class="badge-status-active">Active</span>'
+                            : '<span class="badge-status-inactive">Inactive</span>';
+
+                        html += '<tr>' +
+                            '<td>' + (customer.customerNumber || '') + '</td>' +
+                            '<td>' + (customer.customerName || '') + '</td>' +
+                            '<td>' + (customer.membershipTier || '') + '</td>' +
+                            '<td>' + (customer.availablePoints || 0) + '</td>' +
+                            '<td>' + statusBadge + '</td>' +
+                            '</tr>';
+                    });
+                    tbody.innerHTML = html;
+                })
+                .catch(function (error) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center py-3 text-danger">Failed to load customer points.</td></tr>';
+                    console.error('Error loading customer points:', error);
+                });
+        }
+    </script>
+}

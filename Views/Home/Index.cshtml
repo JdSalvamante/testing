@@ -1,0 +1,145 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="font-heading fw-bold mb-3" style="color: var(--vinta-primary); font-size: 1.75rem;">
+                <i class="bi bi-speedometer2 me-2"></i>VINTA VIP Dashboard
+            </h1>
+            <p class="text-muted mb-0">Welcome to the VINTA VIP Module administration system.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="icon-circle-btn" style="background: var(--vinta-light-primary); width: 48px; height: 48px;">
+                        <i class="bi bi-people-fill" style="color: var(--vinta-primary); font-size: 1.25rem;"></i>
+                    </div>
+                    <span class="badge-status-active">Active</span>
+                </div>
+                <h3 class="font-heading fw-bold mb-1" style="font-size: 1.5rem;">Admin</h3>
+                <p class="text-muted mb-0" style="font-size: 0.875rem;">Manage administrator accounts</p>
+                <a asp-controller="Admin" asp-action="Index" class="btn btn-sm btn-outline-primary mt-3" style="color: var(--vinta-primary); border-color: var(--vinta-primary);">
+                    <i class="bi bi-arrow-right me-1"></i>Go to Admin
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="icon-circle-btn" style="background: rgba(255, 200, 14, 0.15); width: 48px; height: 48px;">
+                        <i class="bi bi-star-fill" style="color: var(--vinta-secondary); font-size: 1.25rem;"></i>
+                    </div>
+                    <span class="badge-status-active">Active</span>
+                </div>
+                <h3 class="font-heading fw-bold mb-1" style="font-size: 1.5rem;">Loyalty</h3>
+                <p class="text-muted mb-0" style="font-size: 0.875rem;">Configure points & tiers</p>
+                <a asp-controller="Loyalty" asp-action="Index" class="btn btn-sm btn-outline-primary mt-3" style="color: var(--vinta-primary); border-color: var(--vinta-primary);">
+                    <i class="bi bi-arrow-right me-1"></i>Go to Loyalty
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100" style="opacity: 0.6;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="icon-circle-btn" style="background: rgba(220, 65, 151, 0.15); width: 48px; height: 48px;">
+                        <i class="bi bi-graph-up" style="color: var(--vinta-pink); font-size: 1.25rem;"></i>
+                    </div>
+                    <span class="badge-status-inactive">Pending</span>
+                </div>
+                <h3 class="font-heading fw-bold mb-1" style="font-size: 1.5rem;">Reports</h3>
+                <p class="text-muted mb-0" style="font-size: 0.875rem;">View analytics & reports</p>
+                <button class="btn btn-sm btn-outline-secondary mt-3" disabled>
+                    <i class="bi bi-lock me-1"></i>Coming Soon
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100" style="opacity: 0.6;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="icon-circle-btn" style="background: rgba(106, 186, 173, 0.15); width: 48px; height: 48px;">
+                        <i class="bi bi-credit-card" style="color: var(--vinta-teal); font-size: 1.25rem;"></i>
+                    </div>
+                    <span class="badge-status-inactive">Pending</span>
+                </div>
+                <h3 class="font-heading fw-bold mb-1" style="font-size: 1.5rem;">VIP</h3>
+                <p class="text-muted mb-0" style="font-size: 0.875rem;">Manage VIP customers</p>
+                <button class="btn btn-sm btn-outline-secondary mt-3" disabled>
+                    <i class="bi bi-lock me-1"></i>Coming Soon
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="glass-card p-4">
+                <h4 class="font-heading fw-bold mb-3" style="color: var(--vinta-primary);">
+                    <i class="bi bi-info-circle me-2"></i>System Overview
+                </h4>
+                <div class="table-responsive">
+                    <table class="table table-borderless">
+                        <tbody>
+                            <tr>
+                                <td class="text-muted" style="width: 200px;">System Name</td>
+                                <td class="fw-semibold">VINTA VIP Module</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Version</td>
+                                <td class="fw-semibold">v0.1.0</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Framework</td>
+                                <td class="fw-semibold">ASP.NET Core MVC 8.0</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Database</td>
+                                <td class="fw-semibold">SQL Server LocalDB</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Authentication</td>
+                                <td class="fw-semibold">Cookie-based Authentication</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Theme</td>
+                                <td class="fw-semibold">Modern Nautical Editorial</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="glass-card p-4">
+                <h4 class="font-heading fw-bold mb-3" style="color: var(--vinta-primary);">
+                    <i class="bi bi-check-circle me-2"></i>Quick Links
+                </h4>
+                <div class="list-group list-group-flush">
+                    <a asp-controller="Admin" asp-action="Index" class="list-group-item list-group-item-action d-flex align-items-center">
+                        <i class="bi bi-people me-3" style="color: var(--vinta-primary);"></i>
+                        <span>Admin Accounts</span>
+                        <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                    </a>
+                    <a asp-controller="Loyalty" asp-action="Index" class="list-group-item list-group-item-action d-flex align-items-center">
+                        <i class="bi bi-star me-3" style="color: var(--vinta-secondary);"></i>
+                        <span>Loyalty Settings</span>
+                        <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                    </a>
+                    <a asp-controller="Home" asp-action="Privacy" class="list-group-item list-group-item-action d-flex align-items-center">
+                        <i class="bi bi-shield me-3" style="color: var(--vinta-teal);"></i>
+                        <span>Privacy Policy</span>
+                        <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

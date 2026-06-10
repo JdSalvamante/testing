@@ -1,0 +1,65 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!-- Sidebar navigation -->
+<aside id="sidebar" class="sidebar vh-100 d-flex flex-column">
+  <!-- Search bar -->
+  <input type="text" id="sidebar-search" class="sidebar-search" placeholder="Search..." />
+
+  <!-- Search icon (always visible even when collapsed) -->
+  <button id="sidebar-search-toggle" class="sidebar-search-toggle" type="button" title="Search">
+    <i class="bi bi-search"></i>
+  </button>
+
+  <!-- Navigation links -->
+  <nav class="sidebar-nav flex-grow-1">
+    <ul class="list-unstyled mb-0">
+      <li>
+        <a class="sidebar-link d-flex align-items-center text-decoration-none"
+           asp-controller="Dashboard" asp-action="Index">
+          <i class="bi bi-collection sidebar-icon me-2"></i>
+          <span class="sidebar-text">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link d-flex align-items-center text-decoration-none"
+           asp-controller="Reports" asp-action="Index">
+          <i class="bi bi-clipboard-data sidebar-icon me-2"></i>
+          <span class="sidebar-text">Reports</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link d-flex align-items-center text-decoration-none"
+           asp-controller="VIP" asp-action="Index">
+          <i class="bi bi-star-fill sidebar-icon me-2"></i>
+          <span class="sidebar-text">VIP</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link d-flex align-items-center text-decoration-none"
+           asp-controller="Loyalty" asp-action="Index">
+          <i class="bi bi-credit-card sidebar-icon me-2"></i>
+          <span class="sidebar-text">Loyalty</span>
+        </a>
+      </li>
+      <li>
+        <a class="sidebar-link d-flex align-items-center text-decoration-none"
+           asp-controller="Admin" asp-action="Index">
+          <i class="bi bi-person-circle sidebar-icon me-2"></i>
+          <span class="sidebar-text">Admin</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Sidebar bottom links -->
+  <div class="sidebar-footer p-3 mt-auto">
+    <a asp-controller="Home" asp-action="Privacy" class="sidebar-link d-flex align-items-center text-decoration-none">
+      <i class="bi bi-shield-lock sidebar-icon me-2"></i>
+      <span class="sidebar-text">Privacy</span>
+    </a>
+  </div>
+
+  <!-- Tooltip -->
+  <div class="tooltip" id="sidebar-tooltip"></div>
+</aside>

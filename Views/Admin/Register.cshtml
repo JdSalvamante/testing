@@ -1,0 +1,116 @@
+@model VINTA_VIP_Module.ViewModels.AdminViewModel
+
+@{
+    bool isEdit = ViewBag.IsEdit as bool? ?? false;
+    ViewData["Title"] = isEdit ? "Edit Admin" : "Register Admin";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="font-heading">@ViewData["Title"]</h1>
+                <a class="btn btn-outline-secondary" asp-action="Index">
+                    <i class="bi bi-arrow-left me-1"></i>Back
+                </a>
+            </div>
+
+            <div class="glass-card p-4">
+                <form asp-action="@(isEdit ? "Edit" : "Register")" method="post">
+                    @Html.AntiForgeryToken()
+                    @if (isEdit)
+                    {
+                        <input type="hidden" asp-for="Id" />
+                    }
+
+                    <div class="mb-4">
+                        <h5 class="font-heading mb-3">Admin Information</h5>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label asp-for="FirstName" class="form-label"></label>
+                                <input asp-for="FirstName" class="form-control" />
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="MiddleName" class="form-label"></label>
+                                <input asp-for="MiddleName" class="form-control" />
+                                <span asp-validation-for="MiddleName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="LastName" class="form-label"></label>
+                                <input asp-for="LastName" class="form-control" />
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="font-heading mb-3">Login Information</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Username" class="form-label"></label>
+                                <input asp-for="Username" class="form-control" />
+                                <span asp-validation-for="Username" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Status" class="form-label">Status</label>
+                                <select asp-for="Status" class="form-select">
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Password" class="form-label"></label>
+                                <input asp-for="Password" class="form-control" id="passwordInput" />
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                                <div id="passwordStrength" class="form-text mt-1"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="RetypePassword" class="form-label"></label>
+                                <input asp-for="RetypePassword" class="form-control" />
+                                <span asp-validation-for="RetypePassword" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg me-1"></i>@(isEdit ? "Save Changes" : "Register Admin")
+                        </button>
+                        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            var pwInput = document.getElementById('passwordInput');
+            var strengthText = document.getElementById('passwordStrength');
+            if (!pwInput || !strengthText) return;
+
+            function checkStrength(val) {
+                if (!val) return '';
+                var score = 0;
+                if (val.length >= 8) score++;
+                if (/[a-z]/.test(val) && /[A-Z]/.test(val)) score++;
+                if (/\d/.test(val)) score++;
+                if (/[^A-Za-z0-9]/.test(val)) score++;
+                if (score <= 1) return 'Weak';
+                if (score === 2) return 'Moderate';
+                if (score === 3) return 'Strong';
+                return 'Very Strong';
+            }
+
+            pwInput.addEventListener('input', function () {
+                var text = checkStrength(pwInput.value);
+                strengthText.textContent = text ? 'Password strength: ' + text : '';
+            });
+        })();
+    </script>
+}

@@ -1,0 +1,29 @@
+:root {
+  /* === Color Palette === */
+  --vinta-primary: #602BAA;
+  --vinta-secondary: #FFC80E;
+  --vinta-tertiary: #DC4197;
+  --vinta-quaternary: #6ABAAD;
+  --vinta-light-primary: #F3D8FC;
+  --vinta-light-bg: rgb(255, 254, 252);
+  --vinta-dark-bg: rgb(30, 30, 30);
+  --vinta-text-primary: rgba(0, 0, 0, 0.87);
+  --vinta-text-secondary: rgba(0, 0, 0, 0.54);
+  --vinta-glass-bg: rgba(255, 255, 255, 0.7);
+  --vinta-bg-grain: url('/assets/noise.png');
+
+  /* === Font Families === */
+  --font-heading: 'Lora', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-data: 'JetBrains Mono', monospace;
+}
+
+/* === Dark Mode Variables === */
+body.dark-mode {
+  --vinta-light-bg: rgb(20, 20, 35);
+  --vinta-text-primary: rgba(255, 255, 255, 0.9);
+  --vinta-text-secondary: rgba(255, 255, 255, 0.6);
+  --vinta-glass-bg: rgba(255, 255, 255, 0.05);
+  background-color: var(--vinta-light-bg);
+  color: var(--vinta-text-primary);
+}

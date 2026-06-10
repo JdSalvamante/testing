@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - VINTA VIP Module</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Lora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/colors.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="page-wrapper">
+        <partial name="_Sidebar" />
+        <div class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Toggle sidebar">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <div class="header-logo">
+                        <img src="~/metta_city.png" alt="MettaCity" class="header-logo-img" />
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-circle-btn position-relative" title="Notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                    </button>
+                    <button class="icon-circle-btn" title="Settings">
+                        <i class="bi bi-gear"></i>
+                    </button>
+                    <div class="theme-toggle-placeholder icon-circle-btn" id="theme-toggle" title="Toggle dark mode">
+                        <i class="bi bi-brightness-high" id="theme-icon"></i>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 border-start ps-3 ms-2">
+                        <div class="text-end d-none d-sm-block">
+                            <div class="fw-bold" style="font-size: 14px;">@(User.Identity?.Name ?? "Guest")</div>
+                            <small class="text-muted" style="font-size: 11px;">Administrator</small>
+                        </div>
+                        <div class="user-circle">@((User.Identity?.Name ?? "G").Substring(0, 1).ToUpper())</div>
+                    </div>
+                    <a class="btn btn-outline-danger btn-sm ms-2" asp-controller="Account" asp-action="Logout">
+                        <i class="bi bi-box-arrow-left me-1"></i>Logout
+                    </a>
+                </div>
+            </header>
+            <main role="main" class="content-body">
+                <partial name="_NotificationPartial" />
+                @RenderBody()
+            </main>
+
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
